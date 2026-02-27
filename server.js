@@ -64,10 +64,10 @@ for (const serverKey of serverKeys) {
 if (databaseNames.length === 0) {
   console.error('No valid FileMaker database configurations found in environment variables');
   console.error('Please set up databases using the pattern: FM_SERVER_<ID>, FM_DATABASE_<ID>, etc.');
-  process.exit(1);
+  // process.exit(1);  // Allow demo mode for testing
 }
 
-console.error(`Found ${databaseNames.length} FileMaker database(s): ${databaseNames.join(', ')}`);
+console.error(`Found ${databaseNames.length} FileMaker database(s): ${databaseNames.join(', ') || 'none (demo mode)'}`);
 
 // FileMaker authentication and request handling
 async function authenticateFileMaker(dbConfig) {
@@ -654,19 +654,19 @@ async function main() {
     console.error('MCP Claude FileMaker server started successfully');
   } catch (error) {
     console.error('Failed to start server:', error);
-    process.exit(1);
+    // process.exit(1);  // Allow demo mode for testing
   }
 }
 
 // Error handling
 process.on('uncaughtException', (error) => {
   console.error('Uncaught exception:', error);
-  process.exit(1);
+  // process.exit(1);  // Allow demo mode for testing
 });
 
 process.on('unhandledRejection', (reason, promise) => {
   console.error('Unhandled rejection at:', promise, 'reason:', reason);
-  process.exit(1);
+  // process.exit(1);  // Allow demo mode for testing
 });
 
 main();
